@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Kuis - HanyuQuest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page" data-role="admin" data-page="quiz">
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+
+            <!-- Sidebar (dirender oleh js/app.js agar tidak duplikat di tiap halaman) -->
+            <aside class="col-md-3 col-lg-2 sidebar" id="sidebar"></aside>
+
+            <!-- Main Content -->
+            <main class="col-md-9 col-lg-10 main-content">
+                <header class="admin-header mb-4">
+                    <div>
+                        <h1>Kelola Kuis</h1>
+                        <p class="text-secondary mb-0">Kelola soal kuis, jawaban benar, dan poin.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="addBtn">+ Tambah Soal</button>
+                </header>
+
+                <section class="content-card mb-4">
+                    <div class="row align-items-end">
+                        <div class="col-md-6"><label for="lessonSelect" class="form-label">Pilih Pelajaran</label><select id="lessonSelect" class="form-select"></select></div>
+                        <div class="col-md-6 mt-3 mt-md-0"><p class="text-secondary mb-1">Total Soal</p><h3 class="mb-0" id="qTotal">0 Soal</h3></div>
+                    </div>
+                </section>
+
+                <section class="content-card mb-4">
+                    <h2 class="section-heading">Daftar Soal</h2>
+                    <div class="table-responsive">
+                        <table class="table admin-table align-middle mb-0">
+                            <thead><tr><th>No.</th><th>Pertanyaan</th><th>Jawaban Benar</th><th>Poin</th><th>Aksi</th></tr></thead>
+                            <tbody id="quizBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="content-card">
+                    <div class="content-title"><span class="badge text-bg-primary">Form Soal</span><h2 id="formTitle">Tambah Soal</h2></div>
+                    <form id="quizForm" novalidate>
+                        <div class="mb-3"><label for="qText" class="form-label">Pertanyaan</label>
+                            <textarea class="form-control" id="qText" rows="3" placeholder="Tulis pertanyaan... (baris baru akan tampil sebagai kotak percakapan)"></textarea></div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="optA" class="form-label">Opsi A</label>
+                                <input type="text" class="form-control" id="optA" placeholder="Opsi A" >
+                            </div>
+                            <div class="col-md-6">
+                                <label for="optB" class="form-label">Opsi B</label>
+                                <input type="text" class="form-control" id="optB" placeholder="Opsi B" >
+                            </div>
+                            <div class="col-md-6">
+                                <label for="optC" class="form-label">Opsi C</label>
+                                <input type="text" class="form-control" id="optC" placeholder="Opsi C" >
+                            </div>
+                            <div class="col-md-6">
+                                <label for="optD" class="form-label">Opsi D</label>
+                                <input type="text" class="form-control" id="optD" placeholder="Opsi D" >
+                            </div>
+                            <div class="col-md-6"><label for="qCorrect" class="form-label">Jawaban Benar</label>
+                                <select id="qCorrect" class="form-select"><option value="0">Opsi A</option><option value="1">Opsi B</option><option value="2">Opsi C</option><option value="3">Opsi D</option></select></div>
+                            <div class="col-md-6">
+                                <label for="qPoints" class="form-label">Poin</label>
+                                <input type="number" class="form-control" id="qPoints" placeholder="" value="10" min="1">
+                            </div>
+                        </div>
+                        <div class="form-actions mt-4">
+                            <button type="submit" class="btn btn-primary">Simpan Soal</button>
+                            <button type="reset" class="btn btn-outline-secondary">Bersihkan / Batal</button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>
